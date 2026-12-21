@@ -3,12 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#6750a4" />
+  <meta name="theme-color" content="#6750a4" />
   <meta name="description" content="Extract, preview, rename, and batch-download images as a ZIP archive from MHT and MHTML web archive files — 100% locally in your browser." />
   <title>ExtraChivo</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ExtraChivo" />
+  <meta property="og:title" content="ExtraChivo" />
+  <meta property="og:description" content="Unpack and ZIP images from MHT and MHTML archives, 100% in your browser. Zero uploads." />
+  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ExtraChivo" />
+  <meta name="twitter:description" content="Unpack and ZIP images from MHT and MHTML archives, 100% in your browser. Zero uploads." />
+  <meta name="twitter:image" content="/og-image.png" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/app.js" defer></script>
+  <script src="/pwa.js" defer></script>
 </head>
 <body>
 
@@ -32,6 +47,13 @@
           </svg>
           <span>100% Local &amp; Private</span>
         </div>
+
+        <button id="installAppBtn" type="button" class="btn btn-soft btn-sm hidden" data-testid="install-app-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Install app</span>
+        </button>
 
         <button
           id="themeToggleBtn"
@@ -163,6 +185,18 @@
           <span id="selectionSummary" class="selection-summary">0 of 0 images selected</span>
         </div>
 
+        <label class="sort-control">
+          <span>Sort by</span>
+          <select id="sortSelect" class="sort-select" data-testid="sort-select" aria-label="Sort images">
+            <option value="default">Original order</option>
+            <option value="name-asc">Name (A–Z)</option>
+            <option value="name-desc">Name (Z–A)</option>
+            <option value="size-desc">Size (largest first)</option>
+            <option value="size-asc">Size (smallest first)</option>
+            <option value="format-asc">Format (A–Z)</option>
+          </select>
+        </label>
+
         <button id="downloadZipBtn" type="button" class="btn btn-primary" disabled>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -222,10 +256,6 @@
     </div>
   </div>
 
-  <!-- Minimalist Footer -->
-  <footer class="footer">
-    <p>ExtraChivo &bull; Client-Side MHT &amp; MHTML Image Extractor &bull; Zero server uploads &bull; Built-in PKZIP &amp; CRC-32 archiver</p>
-  </footer>
 
 </body>
 </html>
