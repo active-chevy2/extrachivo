@@ -36,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     images: [],            // Extracted image objects
     includeInline: true,   // Filter: include data:image/* URIs from HTML/CSS
     skipTiny: true,        // Filter: skip images < 1024 bytes
+    sortBy: 'default',     // 'default' | 'name-asc' | 'name-desc' | 'size-asc' | 'size-desc' | 'format-asc'
     activeFormat: 'ALL',   // Filter: 'ALL' | 'PNG' | 'JPG' | 'WEBP' | 'GIF' | 'SVG' | ...
     lightboxImageId: null, // Currently inspected image ID in modal
   };
@@ -68,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------------------
   const els = {
     themeToggleBtn: document.getElementById('themeToggleBtn'),
+    sortSelect: document.getElementById('sortSelect'),
     dropZone: document.getElementById('dropZone'),
     fileInput: document.getElementById('fileInput'),
     loadSampleBtn: document.getElementById('loadSampleBtn'),
@@ -916,13 +918,23 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------------------
   // Filtering & Rendering Logic
   // -------------------------------------------------------------------------
+  const SORTERS = {
+    'name-asc': (a, b) => a.filename.localeCompare(b.filename, undefined, { numeric: true, sensitivity: 'base' }),
+    'name-desc': (a, b) => b.filename.localeCompare(a.filename, undefined, { numeric: true, sensitivity: 'base' }),
+    'size-asc': (a, b) => a.size - b.size,
+    'size-desc': (a, b) => b.size - a.size,
+    'format-asc': (a, b) => a.badge.localeCompare(b.badge) || a.filename.localeCompare(b.filename, undefined, { numeric: true }),
+  };
+
   function getVisibleImages() {
-    return state.images.filter((img) => {
+    const visible = state.images.filter((img) => {
       if (!state.includeInline && img.sourceType === 'inline') return false;
       if (state.skipTiny && img.isTiny) return false;
       if (state.activeFormat !== 'ALL' && img.badge !== state.activeFormat) return false;
       return true;
     });
+    const sorter = SORTERS[state.sortBy];
+    return sorter ? visible.sort(sorter) : visible;
   }
 
   function renderLoadedArchives() {
@@ -1197,6 +1209,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   els.skipTinyCheckbox.addEventListener('change', (e) => {
     state.skipTiny = e.target.checked;
+    renderGallery();
+  });
+
+  els.sortSelect.addEventListener('change', (e) => {
+    state.sortBy = e.target.value;
     renderGallery();
   });
 
