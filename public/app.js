@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * MHT & MHTML IMAGE EXTRACTOR - CLIENT-SIDE ENGINE
+ * EXTRACHIVO - CLIENT-SIDE ENGINE
  * ============================================================================
  * 1. Binary-Safe MIME Multipart Parser:
  *    - Reads raw ArrayBuffer -> Uint8Array so binary/8bit payloads are never
@@ -1367,7 +1367,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const boundary = '----MultipartBoundary--SampleArchive2026----';
     const sampleMhtml = [
-      'From: <Saved by MHT Image Extractor>',
+      'From: <Saved by ExtraChivo>',
       'Subject: Sample Web Archive',
       'Date: Sat, 28 Nov 2026 15:00:00 +0000',
       'MIME-Version: 1.0',

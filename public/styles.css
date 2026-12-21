@@ -1,4 +1,4 @@
-/* Kalvin's Material UI, adapted for the client-side MHT/MHTML extractor. */
+/* Kalvin's Material UI, adapted for ExtraChivo, the client-side MHT/MHTML extractor. */
 :root {
   --md-sys-color-primary: #6750a4;
   --md-sys-color-on-primary: #ffffff;
@@ -111,8 +111,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus
 .topbar { border-bottom: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); }
 .topbar-inner { min-height: 5.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
-.brand-icon { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; flex: 0 0 auto; border-radius: var(--md-sys-shape-lg); background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); box-shadow: var(--md-sys-shadow-tile); }
-.brand-icon svg { width: 1.35rem; height: 1.35rem; }
+.brand-icon { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; flex: 0 0 auto; border-radius: var(--md-sys-shape-lg); overflow: hidden; box-shadow: var(--md-sys-shadow-tile); }
+.brand-icon img { width: 100%; height: 100%; display: block; border-radius: inherit; }
 .brand-text { min-width: 0; }
 .brand-text h1 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
 .brand-subtitle { margin: 0.1rem 0 0; color: var(--md-sys-color-on-surface); opacity: 0.72; font-size: 0.78rem; }
